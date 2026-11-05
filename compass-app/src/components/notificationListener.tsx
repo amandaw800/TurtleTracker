@@ -1,7 +1,6 @@
 import * as Notifications from "expo-notifications";
 import { router } from "expo-router";
 import { useEffect, useRef } from "react";
-import { useTurtles } from "@/context/turtlesContext";
 import { setupNotifications, TurtleNotificationData } from "@/utils/notifications";
 
 /**
@@ -9,7 +8,6 @@ import { setupNotifications, TurtleNotificationData } from "@/utils/notification
  * Renders nothing.
  */
 export default function NotificationListener() {
-    const { setTrackedId } = useTurtles();
     // Also covers a tap that opened the app from closed
     const lastResponse = Notifications.useLastNotificationResponse();
     // So the same tap isn't handled twice
@@ -35,12 +33,12 @@ export default function NotificationListener() {
         const data = lastResponse.notification.request.content.data as TurtleNotificationData | undefined;
 
         if (data?.type === "sighting") {
-            setTrackedId(data.turtleId);
-            router.navigate("/compass");
+            // Show the drone photo first; tracking starts once the user confirms it's a turtle
+            router.push({ pathname: "/sighting/[id]", params: { id: data.turtleId } });
         } else if (data?.type === "found") {
-            router.navigate("/alerts");
+            router.navigate("/reports");
         }
-    }, [lastResponse, setTrackedId]);
+    }, [lastResponse]);
 
     return null;
 }

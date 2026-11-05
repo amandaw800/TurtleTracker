@@ -20,5 +20,6 @@ export const styles = StyleSheet.create({
         ...labelText,
         color: colors.onAccent,
         fontSize: 18,
+        lineHeight: 23,
     },
 })

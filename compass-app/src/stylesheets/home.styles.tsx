@@ -15,13 +15,30 @@ export const styles = StyleSheet.create({
         paddingBottom: 32,
         gap: 28,
     },
+    titleRow: {
+        flexDirection: "row",
+        alignItems: "center",
+        justifyContent: "space-between",
+        gap: 12,
+    },
+    profileButton: {
+        width: 38,
+        height: 38,
+        borderRadius: 19,
+        flexShrink: 0,
+        backgroundColor: colors.surface,
+        borderWidth: 1,
+        borderColor: colors.line,
+        alignItems: "center",
+        justifyContent: "center",
+    },
     title: {
+        // Let the title shrink instead of pushing past the screen edge on narrow phones
+        flexShrink: 1,
         fontFamily: fonts.display,
-        fontSize: 40,
-        lineHeight: 42,
+        fontSize: 38,
+        lineHeight: 46,
         color: colors.text,
-        textTransform: "uppercase",
-        letterSpacing: 0.5,
     },
     reportButton: {
         flexDirection: "row",
@@ -39,6 +56,7 @@ export const styles = StyleSheet.create({
         ...labelText,
         flex: 1,
         fontSize: 18,
+        lineHeight: 23,
         color: colors.onAccent,
     },
     sectionHeader: {
@@ -52,16 +70,19 @@ export const styles = StyleSheet.create({
     sectionTitle: {
         ...labelText,
         fontSize: 13,
+        lineHeight: 17,
         color: colors.textMuted,
     },
     sectionCount: {
-        fontFamily: fonts.mono,
+        fontFamily: fonts.number,
         fontSize: 13,
+        lineHeight: 17,
         color: colors.textMuted,
     },
     emptyText: {
         fontFamily: fonts.body,
         fontSize: 15,
+        lineHeight: 20,
         color: colors.textFaint,
         paddingVertical: 16,
     },
@@ -89,6 +110,7 @@ export const styles = StyleSheet.create({
     rowName: {
         fontFamily: fonts.bodyMedium,
         fontSize: 16,
+        lineHeight: 21,
         color: colors.text,
     },
     rowMeta: {
@@ -96,14 +118,15 @@ export const styles = StyleSheet.create({
         gap: 10,
     },
     rowTime: {
-        fontFamily: fonts.mono,
+        fontFamily: fonts.number,
         fontSize: 12,
+        lineHeight: 16,
         color: colors.textMuted,
-        textTransform: "uppercase",
     },
     rowTracking: {
         ...labelText,
         fontSize: 12,
+        lineHeight: 16,
         color: colors.signal,
     },
     trackButton: {
@@ -119,6 +142,7 @@ export const styles = StyleSheet.create({
     trackButtonText: {
         ...labelText,
         fontSize: 13,
+        lineHeight: 17,
         color: colors.text,
     },
 })

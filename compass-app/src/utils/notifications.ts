@@ -1,4 +1,5 @@
 import * as Notifications from "expo-notifications";
+import { AndroidImportance } from "expo-notifications";
 import { Platform } from "react-native";
 import { Turtle } from "@/types/turtle";
 
@@ -28,7 +29,7 @@ async function setupNotifications(): Promise<boolean> {
         // Android 8+ needs a channel; HIGH makes it pop up as a banner
         await Notifications.setNotificationChannelAsync(CHANNEL_ID, {
             name: "Turtle alerts",
-            importance: Notifications.AndroidImportance.HIGH,
+            importance: AndroidImportance.HIGH,
         });
     }
 

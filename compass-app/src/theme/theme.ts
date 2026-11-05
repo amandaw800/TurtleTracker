@@ -1,50 +1,48 @@
 /**
- * App-wide design tokens. "Field instrument" style: dark olive panel, bone text,
- * terracotta only as a signal color, condensed labels, mono numbers, square corners, no shadows.
+ * App-wide design tokens: light gray background, white cards, green for actions, pink for the target,
+ * Rubik for all text, soft corners, no shadows.
  * Change values here instead of in individual stylesheets.
  */
 export const colors = {
-    // Panels
-    background: "#1B1F15",      // near-black olive, behind everything
-    surface: "#23281C",         // raised panels, inputs, tab bar
-    surfaceRaised: "#2C3223",   // pressed / selected rows
-    line: "#394030",            // 1px rules and borders
-    lineStrong: "#556046",      // borders that need to read (inputs, outlined buttons)
+    // Panels: light gray with white cards, like iOS settings
+    background: "#F2F2F7",      // behind everything
+    surface: "#FFFFFF",         // raised panels, inputs, tab bar
+    surfaceRaised: "#E8E8ED",   // pressed / selected rows
+    line: "#E1E1E6",            // 1px rules and borders
+    lineStrong: "#C9C9D0",      // borders that need to read (inputs, outlined buttons)
 
     // Text
-    text: "#E9E3D2",            // bone
-    textMuted: "#A29D88",
-    textFaint: "#6E6B5C",
+    text: "#111114",
+    textMuted: "#6C6C72",
+    textFaint: "#8E8E93",
 
     // Signal colors
-    accent: "#D2693B",          // terracotta: primary actions, north, unread
-    accentPressed: "#B3552D",
-    onAccent: "#1B1F15",        // dark text on terracotta reads better than light
-    signal: "#B4C35F",          // bright olive: target arrow, "tracking" state
-    signalDim: "#3A4224",       // signal background tint
+    accent: "#13A05B",          // turtle green: primary actions, north, unread
+    accentPressed: "#0E8A4D",
+    onAccent: "#FFFFFF",
+    signal: "#E8457A",          // pink: target arrow, "tracking" state
+    signalDim: "#FBE3EB",       // signal background tint
 
-    overlay: "rgba(10, 12, 8, 0.7)",
+    overlay: "rgba(17, 17, 20, 0.45)",
 };
 
-/** Corners stay nearly square, like hardware */
+/** Soft, rounded corners */
 export const radius = {
-    sm: 2,
-    md: 4,
+    sm: 8,
+    md: 14,
 };
 
 /** Font family names, loaded in app/_layout.tsx */
 export const fonts = {
-    display: "BarlowCondensed_700Bold",     // big headings
-    label: "BarlowCondensed_600SemiBold",   // uppercase labels, buttons, tabs
-    body: "Barlow_400Regular",
-    bodyMedium: "Barlow_500Medium",
-    mono: "JetBrainsMono_500Medium",        // numbers: distance, degrees, times, coordinates
-    monoBold: "JetBrainsMono_700Bold",
+    display: "Rubik_700Bold",               // big headings and the compass letters
+    label: "Rubik_600SemiBold",             // labels, buttons, tabs
+    body: "Rubik_400Regular",
+    bodyMedium: "Rubik_500Medium",
+    number: "Rubik_500Medium",              // distance, degrees, times, coordinates
+    numberBold: "Rubik_700Bold",
 };
 
-/** Uppercase, letter-spaced label style used all over the app */
+/** Label style used all over the app: semibold, normal case */
 export const labelText = {
     fontFamily: fonts.label,
-    textTransform: "uppercase" as const,
-    letterSpacing: 1.4,
 };

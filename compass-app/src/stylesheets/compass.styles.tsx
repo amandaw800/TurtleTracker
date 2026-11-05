@@ -15,21 +15,20 @@ export const styles = StyleSheet.create({
         paddingVertical: 20,
         gap: 24,
     },
+    // Full width with centered text, so lines that change length are never clipped
     header: {
-        alignItems: "center",
+        alignSelf: "stretch",
         gap: 2,
     },
-    distanceRow: {
-        flexDirection: "row",
-        alignItems: "baseline",
-        gap: 6,
-    },
     distance: {
-        fontFamily: fonts.monoBold,
+        fontFamily: fonts.numberBold,
         fontSize: 64,
-        lineHeight: 70,
+        // Rubik is tall; a tighter line height clips the tops and bottoms of the digits
+        lineHeight: 78,
         color: colors.text,
-        letterSpacing: -2,
+        textAlign: "center",
+        // Same-width digits, so the number doesn't jiggle as it counts down
+        fontVariant: ["tabular-nums"],
     },
     distanceUnit: {
         ...labelText,
@@ -39,6 +38,7 @@ export const styles = StyleSheet.create({
     status: {
         ...labelText,
         fontSize: 16,
+        lineHeight: 22,
         color: colors.textMuted,
         textAlign: "center",
     },
@@ -66,16 +66,20 @@ export const styles = StyleSheet.create({
     readoutLabel: {
         ...labelText,
         fontSize: 11,
+        lineHeight: 14,
         color: colors.textFaint,
     },
     readoutValue: {
-        fontFamily: fonts.mono,
+        fontFamily: fonts.number,
+        fontVariant: ["tabular-nums"],
         fontSize: 14,
+        lineHeight: 18,
         color: colors.text,
     },
     coordinates: {
-        fontFamily: fonts.mono,
+        fontFamily: fonts.number,
         fontSize: 11,
+        lineHeight: 14,
         color: colors.textFaint,
         marginTop: -12,
     },

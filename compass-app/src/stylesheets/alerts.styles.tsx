@@ -1,5 +1,5 @@
 import { StyleSheet } from "react-native";
-import { colors, fonts, labelText, radius } from "@/theme/theme";
+import { colors, fonts, labelText } from "@/theme/theme";
 
 export const styles = StyleSheet.create({
     screen: {
@@ -17,11 +17,9 @@ export const styles = StyleSheet.create({
     },
     title: {
         fontFamily: fonts.display,
-        fontSize: 40,
-        lineHeight: 42,
+        fontSize: 38,
+        lineHeight: 46,
         color: colors.text,
-        textTransform: "uppercase",
-        letterSpacing: 0.5,
     },
     empty: {
         paddingVertical: 32,
@@ -31,6 +29,7 @@ export const styles = StyleSheet.create({
     emptyTitle: {
         fontFamily: fonts.body,
         fontSize: 15,
+        lineHeight: 20,
         color: colors.textFaint,
     },
     list: {
@@ -71,6 +70,7 @@ export const styles = StyleSheet.create({
     rowTag: {
         ...labelText,
         fontSize: 12,
+        lineHeight: 16,
     },
     tagSighting: {
         color: colors.signal,
@@ -79,57 +79,21 @@ export const styles = StyleSheet.create({
         color: colors.accent,
     },
     rowTime: {
-        fontFamily: fonts.mono,
+        fontFamily: fonts.number,
         fontSize: 12,
+        lineHeight: 16,
         color: colors.textFaint,
-        textTransform: "uppercase",
     },
     rowTitle: {
         fontFamily: fonts.bodyMedium,
         fontSize: 16,
+        lineHeight: 21,
         color: colors.text,
     },
     rowBody: {
         fontFamily: fonts.body,
         fontSize: 14,
+        lineHeight: 18,
         color: colors.textMuted,
-    },
-    demoCard: {
-        padding: 14,
-        borderRadius: radius.md,
-        borderWidth: 1,
-        borderColor: colors.line,
-        borderStyle: "dashed",
-        gap: 8,
-    },
-    demoHeader: {
-        flexDirection: "row",
-        justifyContent: "space-between",
-        alignItems: "baseline",
-    },
-    demoTitle: {
-        ...labelText,
-        fontSize: 11,
-        color: colors.textFaint,
-    },
-    demoText: {
-        fontFamily: fonts.mono,
-        fontSize: 11,
-        color: colors.textFaint,
-    },
-    demoButton: {
-        paddingVertical: 12,
-        borderRadius: radius.sm,
-        borderWidth: 1,
-        borderColor: colors.lineStrong,
-        alignItems: "center",
-    },
-    demoButtonPressed: {
-        backgroundColor: colors.surfaceRaised,
-    },
-    demoButtonText: {
-        ...labelText,
-        fontSize: 14,
-        color: colors.text,
     },
 })

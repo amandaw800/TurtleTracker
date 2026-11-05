@@ -74,7 +74,7 @@ export const styles = StyleSheet.create({
         color: colors.text,
     },
     degreeLabel: {
-        fontFamily: fonts.mono,
+        fontFamily: fonts.number,
         fontSize: 11,
         color: colors.textFaint,
     },

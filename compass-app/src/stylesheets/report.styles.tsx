@@ -27,8 +27,9 @@ export const styles = StyleSheet.create({
     },
     location: {
         flexShrink: 1,
-        fontFamily: fonts.mono,
+        fontFamily: fonts.number,
         fontSize: 13,
+        lineHeight: 17,
         color: colors.text,
     },
     section: {
@@ -45,11 +46,13 @@ export const styles = StyleSheet.create({
     sectionTitle: {
         ...labelText,
         fontSize: 13,
+        lineHeight: 17,
         color: colors.textMuted,
     },
     sectionCount: {
-        fontFamily: fonts.mono,
+        fontFamily: fonts.number,
         fontSize: 13,
+        lineHeight: 17,
         color: colors.textMuted,
     },
     photoGrid: {
@@ -100,6 +103,7 @@ export const styles = StyleSheet.create({
     photoButtonText: {
         ...labelText,
         fontSize: 15,
+        lineHeight: 20,
         color: colors.text,
     },
     notesInput: {
@@ -124,22 +128,10 @@ export const styles = StyleSheet.create({
     submitPressed: {
         backgroundColor: colors.accentPressed,
     },
-    submitDisabled: {
-        backgroundColor: colors.surfaceRaised,
-    },
     submitText: {
         ...labelText,
         color: colors.onAccent,
         fontSize: 18,
-    },
-    submitTextDisabled: {
-        color: colors.textFaint,
-    },
-    hint: {
-        marginTop: -18,
-        fontFamily: fonts.body,
-        fontSize: 13,
-        color: colors.textFaint,
-        textAlign: "center",
+        lineHeight: 23,
     },
 })

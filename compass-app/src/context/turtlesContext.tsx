@@ -1,17 +1,15 @@
 import { createContext, ReactNode, useCallback, useContext, useState } from "react";
-import { MOCK_ALERTS, MOCK_TURTLES } from "@/data/mockTurtles";
+import { MOCK_ALERTS, MOCK_REPORTS, MOCK_TURTLES } from "@/data/mockTurtles";
 import { TurtleAlert } from "@/types/alert";
+import { TurtleReport } from "@/types/report";
 import { Turtle } from "@/types/turtle";
-
-/** Special tracked id meaning "use coordinates typed in by hand" */
-export const CUSTOM_TARGET_ID = "custom";
 
 type NewAlert = Pick<TurtleAlert, "type" | "title" | "body" | "turtleId">;
 
 type TurtlesContextValue = {
     /** Turtles that have been spotted and not found yet */
     turtles: Turtle[];
-    /** The turtle the compass points to, CUSTOM_TARGET_ID, or null for none */
+    /** The turtle the compass points to, or null for none */
     trackedId: string | null;
     setTrackedId: (id: string | null) => void;
     addTurtle: (turtle: Turtle) => void;
@@ -21,6 +19,9 @@ type TurtlesContextValue = {
     alerts: TurtleAlert[];
     addAlert: (alert: NewAlert) => void;
     markAllAlertsRead: () => void;
+    /** Submitted reports for the Reports tab, newest first */
+    reports: TurtleReport[];
+    addReport: (report: Omit<TurtleReport, "id" | "createdAt">) => void;
 };
 
 const TurtlesContext = createContext<TurtlesContextValue | null>(null);
@@ -33,6 +34,16 @@ export function TurtlesProvider({ children }: { children: ReactNode }) {
     const [turtles, setTurtles] = useState<Turtle[]>(MOCK_TURTLES);
     const [trackedId, setTrackedId] = useState<string | null>(null);
     const [alerts, setAlerts] = useState<TurtleAlert[]>(MOCK_ALERTS);
+    const [reports, setReports] = useState<TurtleReport[]>(MOCK_REPORTS);
+
+    function addReport(report: Omit<TurtleReport, "id" | "createdAt">) {
+        const fullReport: TurtleReport = {
+            ...report,
+            id: `report-${Date.now()}`,
+            createdAt: new Date().toISOString(),
+        };
+        setReports((current) => [fullReport, ...current]);
+    }
 
     function addTurtle(turtle: Turtle) {
         // Newest first
@@ -65,7 +76,7 @@ export function TurtlesProvider({ children }: { children: ReactNode }) {
 
     return (
         <TurtlesContext.Provider
-            value={{ turtles, trackedId, setTrackedId, addTurtle, removeTurtle, alerts, addAlert, markAllAlertsRead }}
+            value={{ turtles, trackedId, setTrackedId, addTurtle, removeTurtle, alerts, addAlert, markAllAlertsRead, reports, addReport }}
         >
             {children}
         </TurtlesContext.Provider>

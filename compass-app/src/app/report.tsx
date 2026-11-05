@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { Alert, KeyboardAvoidingView, Platform, Pressable, ScrollView, Text, TextInput, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 import PhotoCamera from "@/components/photoCamera";
+import { useAuth } from "@/context/authContext";
 import { useTurtles } from "@/context/turtlesContext";
 import { Coordinate } from "@/utils/distance";
 import { getCurrentLocation } from "@/utils/getLocation";
@@ -17,7 +18,8 @@ export default function ReportPage() {
     // Passed in from the compass when tracking (route params are always strings).
     // Missing when reporting a turtle you came across without tracking one.
     const params = useLocalSearchParams<{ latitude?: string; longitude?: string; turtleId?: string }>();
-    const { removeTurtle } = useTurtles();
+    const { turtles, removeTurtle, addAlert, addReport } = useTurtles();
+    const { userName } = useAuth();
 
     // Untracked reports use where the phone is right now
     const [currentLocation, setCurrentLocation] = useState<Coordinate | null>(null);
@@ -86,6 +88,25 @@ export default function ReportPage() {
     function submitReport() {
         // TODO: send { turtleId, turtleLocation, photos, notes } to the backend,
         // and have the backend send everyone a "<name> found a turtle!" notification
+        const foundTurtle = turtles.find((turtle) => turtle.id === params.turtleId);
+
+        // Shows up on the Reports tab. Without a location fix, fall back to 0,0 rather than losing the report
+        addReport({
+            reporterName: userName ?? "You",
+            turtleName: foundTurtle?.name,
+            latitude: turtleLocation?.latitude ?? 0,
+            longitude: turtleLocation?.longitude ?? 0,
+            photos,
+            notes: notes.trim(),
+        });
+
+        // Shows up in your own Alerts tab, so the demo has a record of the find
+        addAlert({
+            type: "found",
+            title: foundTurtle ? `You found ${foundTurtle.name}` : "You reported a turtle",
+            body: "",
+        });
+
         if (params.turtleId) {
             // Found, so take it off the list of turtles to track
             removeTurtle(params.turtleId);
@@ -96,13 +117,10 @@ export default function ReportPage() {
         ]);
     }
 
-    // Needs at least a photo or a note (e.g. if their camera doesn't work)
-    const canSubmit = hasContent;
-
     return (
         <SafeAreaView style={styles.screen} edges={["bottom"]}>
             <KeyboardAvoidingView style={styles.screen} behavior={Platform.OS === "ios" ? "padding" : undefined}>
-                <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
+                <ScrollView contentContainerStyle={styles.container} contentInsetAdjustmentBehavior="automatic" keyboardShouldPersistTaps="handled">
                     <View style={styles.locationRow}>
                         <Text style={styles.sectionTitle}>{isTracked ? "Turtle location" : "Your location"}</Text>
                         <Text style={styles.location}>
@@ -117,7 +135,7 @@ export default function ReportPage() {
                     <View style={styles.section}>
                         <View style={styles.sectionHeader}>
                             <Text style={styles.sectionTitle}>Photos</Text>
-                            <Text style={styles.sectionCount}>{String(photos.length).padStart(2, "0")}</Text>
+                            <Text style={styles.sectionCount}>{photos.length}</Text>
                         </View>
 
                         {photos.length > 0 && (
@@ -131,7 +149,7 @@ export default function ReportPage() {
                                             hitSlop={8}
                                             accessibilityLabel="Remove photo"
                                         >
-                                            <Ionicons name="close" size={16} color={colors.text} />
+                                            <Ionicons name="close" size={16} color={colors.surface} />
                                         </Pressable>
                                     </View>
                                 ))}
@@ -165,22 +183,18 @@ export default function ReportPage() {
                             value={notes}
                             onChangeText={setNotes}
                             multiline
+                            placeholder="Add a note (optional)"
+                            placeholderTextColor={colors.textFaint}
                             selectionColor={colors.accent}
                         />
                     </View>
 
                     <Pressable
-                        style={({ pressed }) => [
-                            styles.submitButton,
-                            !canSubmit && styles.submitDisabled,
-                            pressed && canSubmit && styles.submitPressed,
-                        ]}
+                        style={({ pressed }) => [styles.submitButton, pressed && styles.submitPressed]}
                         onPress={submitReport}
-                        disabled={!canSubmit}
                     >
-                        <Text style={[styles.submitText, !canSubmit && styles.submitTextDisabled]}>Submit report</Text>
+                        <Text style={styles.submitText}>Submit report</Text>
                     </Pressable>
-                    {!canSubmit && <Text style={styles.hint}>Photo or note required</Text>}
                 </ScrollView>
             </KeyboardAvoidingView>
 

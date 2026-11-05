@@ -31,6 +31,7 @@ export const styles = StyleSheet.create({
     permissionTitle: {
         ...labelText,
         fontSize: 20,
+        lineHeight: 26,
         color: colors.text,
         textAlign: "center",
     },
@@ -55,6 +56,7 @@ export const styles = StyleSheet.create({
     permissionCancelText: {
         ...labelText,
         fontSize: 14,
+        lineHeight: 18,
         color: colors.textMuted,
     },
     bottomBar: {
@@ -66,6 +68,7 @@ export const styles = StyleSheet.create({
         ...labelText,
         color: colors.text,
         fontSize: 18,
+        lineHeight: 23,
         textAlign: "center",
     },
     row: {
@@ -87,6 +90,7 @@ export const styles = StyleSheet.create({
         ...labelText,
         color: colors.onAccent,
         fontSize: 16,
+        lineHeight: 21,
     },
     secondaryButton: {
         minWidth: 90,
@@ -101,15 +105,17 @@ export const styles = StyleSheet.create({
         ...labelText,
         color: colors.text,
         fontSize: 16,
+        lineHeight: 21,
     },
     counter: {
         minWidth: 90,
         alignItems: "center",
     },
     counterText: {
-        fontFamily: fonts.mono,
+        fontFamily: fonts.number,
         color: colors.text,
         fontSize: 13,
+        lineHeight: 17,
     },
     shutter: {
         width: 72,

@@ -50,5 +50,5 @@ function metersToFeet(meters: number): number {
     return meters * FEET_PER_METER;
 }
 
-export { getDistanceMeters, getBearingDegrees, metersToFeet };
+export { getDistanceMeters, getBearingDegrees, metersToFeet, toRadians, EARTH_RADIUS_METERS };
 export type { Coordinate };

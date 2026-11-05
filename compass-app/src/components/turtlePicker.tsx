@@ -2,7 +2,6 @@ import Ionicons from "@expo/vector-icons/Ionicons";
 import { useState } from "react";
 import { FlatList, Modal, Pressable, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { CUSTOM_TARGET_ID } from "@/context/turtlesContext";
 import { styles } from "@/stylesheets/turtlePicker.styles";
 import { colors } from "@/theme/theme";
 import { Turtle } from "@/types/turtle";
@@ -10,7 +9,7 @@ import { timeAgo } from "@/utils/time";
 
 type TurtlePickerProps = {
     turtles: Turtle[];
-    /** A turtle id, CUSTOM_TARGET_ID, or null for nothing picked */
+    /** A turtle id, or null for nothing picked */
     selectedId: string | null;
     onSelect: (id: string) => void;
 };
@@ -23,11 +22,11 @@ type Option = { id: string; title: string; subtitle: string };
 export default function TurtlePicker({ turtles, selectedId, onSelect }: TurtlePickerProps) {
     const [isOpen, setIsOpen] = useState(false);
 
-    const options: Option[] = [
-        ...turtles.map((turtle) => ({ id: turtle.id, title: turtle.name, subtitle: timeAgo(turtle.spottedAt) })),
-        // TEMPORARY: typed coordinates for testing
-        { id: CUSTOM_TARGET_ID, title: "Custom coordinates", subtitle: "Testing only" },
-    ];
+    const options: Option[] = turtles.map((turtle) => ({
+        id: turtle.id,
+        title: turtle.name,
+        subtitle: timeAgo(turtle.spottedAt),
+    }));
 
     const selected = options.find((option) => option.id === selectedId);
 

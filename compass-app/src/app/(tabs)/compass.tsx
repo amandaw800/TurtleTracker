@@ -2,18 +2,20 @@ import { getCardinalDirection, headingUpdater, locationUpdater } from "@/utils/g
 import { Coordinate, getBearingDegrees, getDistanceMeters, metersToFeet } from "@/utils/distance";
 import { styles } from "@/stylesheets/compass.styles";
 import CompassDial from "@/components/compassDial";
-import TestTargetInput from "@/components/testTargetInput";
 import FoundTurtleButton from "@/components/foundTurtleButton";
 import TurtlePicker from "@/components/turtlePicker";
-import { CUSTOM_TARGET_ID, useTurtles } from "@/context/turtlesContext";
+import { useTurtles } from "@/context/turtlesContext";
+import * as Haptics from "expo-haptics";
 import * as Location from "expo-location";
 import { router } from "expo-router";
 import { Alert, ScrollView, Text, View } from 'react-native';
 import { SafeAreaView } from "react-native-safe-area-context";
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 // Within this distance GPS error makes the arrow unreliable, so hide it
 const CLOSE_ENOUGH_FEET = 30;
+// Must walk back out past this before it can buzz again, so GPS jitter around 30 ft doesn't keep buzzing
+const BUZZ_RESET_FEET = 45;
 
 /**
  * Tells the user which way to turn to face the target.
@@ -34,11 +36,11 @@ function getTurnHint(bearing: number, heading: number): string {
 }
 
 /**
- * Formats degrees the way instruments do: always 3 digits, e.g. 7 -> "007°".
+ * Rounds degrees for display, e.g. 7.4 -> "7°".
  */
 function formatDegrees(degrees: number): string {
-    // % 360 so 359.6 rounds to "000°" instead of "360°"
-    return `${String(Math.round(degrees) % 360).padStart(3, "0")}°`;
+    // % 360 so 359.6 rounds to "0°" instead of "360°"
+    return `${Math.round(degrees) % 360}°`;
 }
 
 export default function CompassPage() {
@@ -47,12 +49,9 @@ export default function CompassPage() {
     const [heading, setHeading] = useState<number | null>(null);
     // Shared with the Home screen and notifications, so they can pick the turtle too
     const { turtles, trackedId, setTrackedId } = useTurtles();
-    // TEMPORARY: coordinates typed into TestTargetInput when "Custom coordinates" is picked
-    const [customTarget, setCustomTarget] = useState<Coordinate | null>(null);
 
-    const isCustom = trackedId === CUSTOM_TARGET_ID;
     const trackedTurtle = turtles.find((turtle) => turtle.id === trackedId) ?? null;
-    const target: Coordinate | null = isCustom ? customTarget : trackedTurtle;
+    const target: Coordinate | null = trackedTurtle;
 
     useEffect(() => {
         let sub: Location.LocationSubscription | null = null;
@@ -104,12 +103,34 @@ export default function CompassPage() {
 
     const isClose = distanceFeet !== null && distanceFeet < CLOSE_ENOUGH_FEET;
 
+    // Buzz once when you get close to the turtle
+    const hasBuzzed = useRef(false);
+
+    // Switching turtles lets the new one buzz too
+    useEffect(() => {
+        hasBuzzed.current = false;
+    }, [trackedId]);
+
+    useEffect(() => {
+        if (distanceFeet === null) {
+            return;
+        }
+
+        if (distanceFeet < CLOSE_ENOUGH_FEET && !hasBuzzed.current) {
+            hasBuzzed.current = true;
+            // Some devices have no vibration motor; that's fine
+            Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+        } else if (distanceFeet > BUZZ_RESET_FEET) {
+            hasBuzzed.current = false;
+        }
+    }, [distanceFeet]);
+
     // GPS reports accuracy as a radius in meters (can be null)
     const accuracyFeet = location?.coords.accuracy != null ? metersToFeet(location.coords.accuracy) : null;
 
     let statusText: string;
     if (!target) {
-        statusText = isCustom ? "Enter coordinates below" : "Choose a turtle to track";
+        statusText = "Choose a turtle to track";
     } else if (!location) {
         statusText = "Finding your location...";
     } else if (isClose) {
@@ -118,14 +139,6 @@ export default function CompassPage() {
         statusText = getTurnHint(bearing, heading);
     } else {
         statusText = `Head ${getCardinalDirection(bearing ?? 0)}`;
-    }
-
-    function handleSelect(id: string) {
-        // The custom inputs start empty each time they appear, so clear the old typed target too
-        if (id === CUSTOM_TARGET_ID) {
-            setCustomTarget(null);
-        }
-        setTrackedId(id);
     }
 
     function handleFoundTurtle() {
@@ -155,15 +168,14 @@ export default function CompassPage() {
         // Only pad the top; the tab bar already handles the bottom
         <SafeAreaView style={styles.screen} edges={["top"]}>
             <ScrollView contentContainerStyle={styles.container} keyboardShouldPersistTaps="handled">
-                <TurtlePicker turtles={turtles} selectedId={trackedId} onSelect={handleSelect} />
+                <TurtlePicker turtles={turtles} selectedId={trackedId} onSelect={setTrackedId} />
 
                 <View style={styles.header}>
-                    <View style={styles.distanceRow}>
-                        <Text style={styles.distance}>
-                            {distanceFeet !== null ? Math.round(distanceFeet) : "---"}
-                        </Text>
-                        <Text style={styles.distanceUnit}>ft</Text>
-                    </View>
+                    {/* One Text so the number and "ft" share a baseline and are measured together */}
+                    <Text style={styles.distance}>
+                        {distanceFeet !== null ? Math.round(distanceFeet) : "---"}
+                        <Text style={styles.distanceUnit}> ft</Text>
+                    </Text>
                     <Text style={[styles.status, isClose && styles.closeStatus]}>{statusText}</Text>
                 </View>
 
@@ -172,13 +184,13 @@ export default function CompassPage() {
                 {/* Instrument-style readouts: heading, bearing to target, GPS accuracy */}
                 <View style={styles.readouts}>
                     <View style={styles.readout}>
-                        <Text style={styles.readoutLabel}>Hdg</Text>
+                        <Text style={styles.readoutLabel}>Heading</Text>
                         <Text style={styles.readoutValue}>
                             {heading !== null ? `${formatDegrees(heading)} ${getCardinalDirection(heading)}` : "---"}
                         </Text>
                     </View>
                     <View style={[styles.readout, styles.readoutDivider]}>
-                        <Text style={styles.readoutLabel}>Brg</Text>
+                        <Text style={styles.readoutLabel}>Bearing</Text>
                         <Text style={styles.readoutValue}>
                             {bearing !== null ? `${formatDegrees(bearing)} ${getCardinalDirection(bearing)}` : "---"}
                         </Text>
@@ -197,8 +209,6 @@ export default function CompassPage() {
 
                 {target && <FoundTurtleButton onPress={handleFoundTurtle} />}
 
-                {/* TEMPORARY: remove once targets come from the backend */}
-                {isCustom && <TestTargetInput onTargetChange={setCustomTarget} />}
             </ScrollView>
         </SafeAreaView>
     )

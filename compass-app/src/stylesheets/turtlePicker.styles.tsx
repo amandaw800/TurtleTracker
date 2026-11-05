@@ -25,11 +25,13 @@ export const styles = StyleSheet.create({
     fieldLabel: {
         ...labelText,
         fontSize: 11,
+        lineHeight: 14,
         color: colors.textFaint,
     },
     fieldValue: {
         fontFamily: fonts.bodyMedium,
         fontSize: 16,
+        lineHeight: 21,
         color: colors.text,
     },
     backdrop: {
@@ -45,6 +47,7 @@ export const styles = StyleSheet.create({
     sheetTitle: {
         ...labelText,
         fontSize: 13,
+        lineHeight: 17,
         color: colors.textMuted,
         paddingHorizontal: 20,
         paddingVertical: 14,
@@ -67,12 +70,13 @@ export const styles = StyleSheet.create({
     optionTitle: {
         fontFamily: fonts.bodyMedium,
         fontSize: 16,
+        lineHeight: 21,
         color: colors.text,
     },
     optionSubtitle: {
-        fontFamily: fonts.mono,
+        fontFamily: fonts.number,
         fontSize: 12,
+        lineHeight: 16,
         color: colors.textMuted,
-        textTransform: "uppercase",
     },
 })
